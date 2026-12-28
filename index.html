@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СуперСмена — график смен и зарплата по ТК РФ</title>
+<meta name="description" content="Бесплатное Android-приложение: календарь смен, расчёт ночных, сверхурочных, районного коэффициента и суммы на руки по ТК РФ. Работает без интернета.">
+<style>
+  :root { --brand: #1B4DDB; --surface: #E8EDFA; --ink: #111827; --muted: #55606f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--brand); color: #fff; padding: 56px 0 48px; }
+  header h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.1; }
+  header p { margin: 0; font-size: 19px; opacity: .92; max-width: 640px; }
+  .btn { display: inline-block; margin-top: 26px; background: #fff; color: var(--brand);
+         padding: 14px 26px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  section { padding: 44px 0; }
+  h2 { font-size: 26px; margin: 0 0 16px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .card { background: var(--surface); border-radius: 16px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .shots { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; }
+  .shots img { width: 260px; border-radius: 16px; border: 1px solid #dfe4ee; flex: 0 0 auto; }
+  footer { border-top: 1px solid #e5e7eb; padding: 28px 0 60px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--brand); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e5e7eb; }
+  th { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>СуперСмена</h1>
+    <p>График смен и честный расчёт зарплаты по ТК РФ: ночные, сверхурочные, районный коэффициент и сумма на руки. Бесплатно, без интернета и без регистрации.</p>
+    <a class="btn" href="https://github.com/supersmena/supersmena-site/releases/latest">Скачать APK</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Что умеет</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Календарь смен</h3>
+        <p>Отмечайте рабочие дни в сетке месяца: день, ночь, праздник. Время и перерыв задаются вручную.</p>
+      </div>
+      <div class="card">
+        <h3>Расчёт по ТК РФ</h3>
+        <p>Ночные с 22:00 до 06:00 не ниже +20%, сверхурочные 1,5× и 2×, праздничные 2×, районный коэффициент.</p>
+      </div>
+      <div class="card">
+        <h3>Сумма на руки</h3>
+        <p>Показывает начисление, НДФЛ по прогрессивной шкале и итог к выплате за месяц.</p>
+      </div>
+      <div class="card">
+        <h3>Без интернета</h3>
+        <p>Все данные хранятся только на телефоне. Нет аккаунтов, рекламы, аналитики и передачи куда-либо.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Как выглядит</h2>
+    <div class="shots">
+      <img src="screen-main.png" alt="Главный экран: сумма за месяц, календарь смен, список смен">
+      <img src="screen-editor.png" alt="Редактор смены: тип, время начала и конца, перерыв">
+      <img src="screen-settings.png" alt="Настройки расчёта: ставка, районный коэффициент, стаж">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Что считается</h2>
+    <table>
+      <tr><th>Норма</th><th>Как считаем</th></tr>
+      <tr><td>Ночные часы</td><td>22:00–06:00, доплата не ниже 20% (ПП РФ № 436 от 04.04.2025)</td></tr>
+      <tr><td>Сверхурочные</td><td>первые 2 часа 1,5×, далее 2× (ст. 152 ТК РФ), суммируются с ночными</td></tr>
+      <tr><td>Праздничные</td><td>двойная оплата (ст. 153 ТК РФ)</td></tr>
+      <tr><td>Районный коэффициент</td><td>задаётся в настройках: Пермь 1,15, север края 1,20</td></tr>
+      <tr><td>НДФЛ</td><td>прогрессия 13 / 15 / 18 / 20 / 22%</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Установка</h2>
+    <p>Скачайте APK по кнопке выше, откройте файл на телефоне и разрешите установку из этого источника.
+       Приложение не требует интернета и не запрашивает никаких разрешений, кроме установки.</p>
+    <p>Когда приложение появится в RuStore, здесь будет ссылка на магазин.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>СуперСмена · <a href="privacy.html">Политика конфиденциальности</a> ·
+       <a href="https://github.com/supersmena/supersmena">Исходный код</a></p>
+    <p>Расчёт носит справочный характер и не заменяет расчётный лист работодателя.</p>
+  </div>
+</footer>
+</body>
+</html>

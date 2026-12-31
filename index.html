@@ -14,15 +14,28 @@
   header { background: var(--brand); color: #fff; padding: 56px 0 48px; }
   header h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.1; }
   header p { margin: 0; font-size: 19px; opacity: .92; max-width: 640px; }
-  .btn { display: inline-block; margin-top: 26px; background: #fff; color: var(--brand);
-         padding: 14px 26px; border-radius: 12px; font-weight: 600; text-decoration: none; }
   .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-  .stores .btn { margin-top: 0; }
-  .btn-disabled { background: rgba(255,255,255,.18); color: rgba(255,255,255,.65);
-                  border: 1px solid rgba(255,255,255,.28); cursor: not-allowed; }
-  .btn-disabled .soon { display: inline-block; margin-left: 8px; padding: 2px 7px;
-                        border-radius: 999px; background: rgba(255,255,255,.18);
-                        font-size: 12px; font-weight: 500; }
+  .store { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px;
+           border-radius: 14px; text-decoration: none; color: #fff; line-height: 1.15;
+           box-shadow: 0 2px 8px rgba(0,0,0,.16); transition: transform .12s ease, box-shadow .12s ease; }
+  .store:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.22); }
+  .store img { width: 34px; height: 34px; display: block; flex: 0 0 auto; }
+  .store .store-text { display: flex; flex-direction: column; }
+  .store .store-kicker { font-size: 10px; font-weight: 600; letter-spacing: .04em;
+                         text-transform: uppercase; opacity: .85; margin-bottom: 1px; }
+  .store .store-name { font-size: 17px; font-weight: 700; letter-spacing: .01em; }
+  .store-mi { background: #FF6700; }
+  .store-rustore { background: #0077FF; }
+  .store-nashstore { background: #fff; color: #1f2937; }
+  .store-nashstore .store-kicker { color: #6b7280; }
+  .store-apk { background: #fff; color: var(--brand); }
+  .store-apk .store-kicker { color: #6b7280; }
+  .store-apk svg { width: 24px; height: 24px; flex: 0 0 auto; }
+  .store[aria-disabled="true"] { opacity: .55; cursor: not-allowed; box-shadow: none; }
+  .store[aria-disabled="true"]:hover { transform: none; box-shadow: none; }
+  .store .soon { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px;
+                 background: #eef1f8; color: #55606f; font-size: 11px; font-weight: 600;
+                 vertical-align: middle; }
   section { padding: 44px 0; }
   h2 { font-size: 26px; margin: 0 0 16px; }
   .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
@@ -44,12 +57,24 @@
     <h1>СуперСмена</h1>
     <p>График смен и честный расчёт зарплаты по ТК РФ: ночные, сверхурочные, районный коэффициент и сумма на руки. Бесплатно, без интернета и без регистрации.</p>
     <div class="stores">
-      <a class="btn" href="https://global.app.mi.com/details?lo=ES&la=ru_RU&id=ru.umpu.supersmena" target="_blank" rel="noopener">Скачать в Mi Store</a>
-      <span class="btn btn-disabled" aria-disabled="true" title="RuStore — 1.1.0 на проверке">RuStore<span class="soon">скоро</span></span>
-      <span class="btn btn-disabled" aria-disabled="true" title="NashStore — 1.0.0 на проверке">NashStore<span class="soon">скоро</span></span>
-      <a class="btn" href="https://github.com/supersmena/supersmena.github.io/releases/latest">Скачать APK</a>
+      <a class="store store-mi" href="https://global.app.mi.com/details?lo=ES&la=ru_RU&id=ru.umpu.supersmena" target="_blank" rel="noopener">
+        <img src="store-mistore.svg" alt="">
+        <span class="store-text"><span class="store-kicker">Скачать в</span><span class="store-name">Mi Store</span></span>
+      </a>
+      <span class="store store-rustore" aria-disabled="true" title="RuStore — 1.1.0 на проверке">
+        <img src="store-rustore.svg" alt="">
+        <span class="store-text"><span class="store-kicker">Скачать в</span><span class="store-name">RuStore</span></span>
+      </span>
+      <span class="store store-nashstore" aria-disabled="true" title="NashStore — 1.0.0 на проверке">
+        <img src="store-nashstore.svg" alt="">
+        <span class="store-text"><span class="store-kicker">Скачать в</span><span class="store-name">NashStore<span class="soon">скоро</span></span></span>
+      </span>
+      <a class="store store-apk" href="https://github.com/supersmena/supersmena.github.io/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+        <span class="store-text"><span class="store-kicker">GitHub Releases</span><span class="store-name">Скачать APK</span></span>
+      </a>
     </div>
-    <p style="margin-top:12px;font-size:14px;opacity:.85">Сейчас доступна версия 1.0.0; 1.1.0 проходит проверку в магазинах.</p>
+    <p style="margin-top:14px;font-size:14px;opacity:.85">В Mi Store доступна версия 1.1.0. RuStore и NashStore проходят проверку — кнопки станут активными сразу после публикации.</p>
   </div>
 </header>
 

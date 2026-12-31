@@ -16,6 +16,13 @@
   header p { margin: 0; font-size: 19px; opacity: .92; max-width: 640px; }
   .btn { display: inline-block; margin-top: 26px; background: #fff; color: var(--brand);
          padding: 14px 26px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .stores .btn { margin-top: 0; }
+  .btn-disabled { background: rgba(255,255,255,.18); color: rgba(255,255,255,.65);
+                  border: 1px solid rgba(255,255,255,.28); cursor: not-allowed; }
+  .btn-disabled .soon { display: inline-block; margin-left: 8px; padding: 2px 7px;
+                        border-radius: 999px; background: rgba(255,255,255,.18);
+                        font-size: 12px; font-weight: 500; }
   section { padding: 44px 0; }
   h2 { font-size: 26px; margin: 0 0 16px; }
   .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
@@ -36,7 +43,12 @@
   <div class="wrap">
     <h1>СуперСмена</h1>
     <p>График смен и честный расчёт зарплаты по ТК РФ: ночные, сверхурочные, районный коэффициент и сумма на руки. Бесплатно, без интернета и без регистрации.</p>
-    <a class="btn" href="https://github.com/supersmena/supersmena.github.io/releases/latest">Скачать APK</a>
+    <div class="stores">
+      <a class="btn" href="https://global.app.mi.com/details?lo=ES&la=ru_RU&id=ru.umpu.supersmena" target="_blank" rel="noopener">Скачать в Mi Store</a>
+      <span class="btn btn-disabled" aria-disabled="true" title="RuStore — 1.1.0 на проверке">RuStore<span class="soon">скоро</span></span>
+      <span class="btn btn-disabled" aria-disabled="true" title="NashStore — 1.0.0 на проверке">NashStore<span class="soon">скоро</span></span>
+      <a class="btn" href="https://github.com/supersmena/supersmena.github.io/releases/latest">Скачать APK</a>
+    </div>
     <p style="margin-top:12px;font-size:14px;opacity:.85">Сейчас доступна версия 1.0.0; 1.1.0 проходит проверку в магазинах.</p>
   </div>
 </header>
@@ -95,7 +107,7 @@
     <h2>Установка</h2>
     <p>Скачайте APK по кнопке выше, откройте файл на телефоне и разрешите установку из этого источника.
        Приложение не требует интернета и не запрашивает никаких разрешений, кроме установки.</p>
-    <p>Когда приложение появится в RuStore, здесь будет ссылка на магазин.</p>
+    <p>В RuStore и NashStore приложение ещё на проверке — кнопки магазинов станут активными сразу после публикации.</p>
   </div>
 </section>
 

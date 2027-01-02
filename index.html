@@ -31,6 +31,11 @@
   .store-apk { background: #fff; color: var(--brand); }
   .store-apk .store-kicker { color: #6b7280; }
   .store-apk svg { width: 24px; height: 24px; flex: 0 0 auto; }
+  .store-apk .apk-ver { display: inline-block; margin-left: 2px; padding: 3px 9px; border-radius: 999px;
+                        background: var(--surface); color: var(--brand); font-size: 12px; font-weight: 700;
+                        white-space: nowrap; }
+  .store-apk .apk-ver[hidden] { display: none; }
+  section a { color: var(--brand); }
   .store[aria-disabled="true"] { opacity: .55; cursor: not-allowed; box-shadow: none; }
   .store[aria-disabled="true"]:hover { transform: none; box-shadow: none; }
   .store .soon { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px;
@@ -61,20 +66,21 @@
         <img src="store-mistore.svg" alt="">
         <span class="store-text"><span class="store-kicker">Скачать в</span><span class="store-name">Mi Store</span></span>
       </a>
-      <span class="store store-rustore" aria-disabled="true" title="RuStore — 1.1.0 на проверке">
+      <span class="store store-rustore" aria-disabled="true" title="RuStore — на проверке">
         <img src="store-rustore.svg" alt="">
         <span class="store-text"><span class="store-kicker">Скачать в</span><span class="store-name">RuStore</span></span>
       </span>
-      <span class="store store-nashstore" aria-disabled="true" title="NashStore — 1.0.0 на проверке">
+      <span class="store store-nashstore" aria-disabled="true" title="NashStore — на проверке">
         <img src="store-nashstore.svg" alt="">
         <span class="store-text"><span class="store-kicker">Скачать в</span><span class="store-name">NashStore<span class="soon">скоро</span></span></span>
       </span>
       <a class="store store-apk" href="https://github.com/supersmena/supersmena.github.io/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
         <span class="store-text"><span class="store-kicker">GitHub Releases</span><span class="store-name">Скачать APK</span></span>
+        <span class="apk-ver" id="apk-ver" hidden></span>
       </a>
     </div>
-    <p style="margin-top:14px;font-size:14px;opacity:.85">В Mi Store доступна версия 1.2.0. RuStore и NashStore проходят проверку — кнопки станут активными сразу после публикации.</p>
+    <p style="margin-top:14px;font-size:14px;opacity:.85">Приложение доступно в Mi Store. RuStore и NashStore проходят проверку — кнопки станут активными сразу после публикации.</p>
   </div>
 </header>
 
@@ -133,6 +139,7 @@
     <p>Скачайте APK по кнопке выше, откройте файл на телефоне и разрешите установку из этого источника.
        Приложение не требует интернета и не запрашивает никаких разрешений, кроме установки.</p>
     <p>В RuStore и NashStore приложение ещё на проверке — кнопки магазинов станут активными сразу после публикации.</p>
+    <p><a id="apk-whatsnew" href="https://github.com/supersmena/supersmena.github.io/releases/latest">Что нового в последней версии</a></p>
   </div>
 </section>
 
@@ -142,5 +149,32 @@
     <p>Расчёт носит справочный характер и не заменяет расчётный лист работодателя.</p>
   </div>
 </footer>
+<script>
+// Номер версии APK — из последнего релиза GitHub (без ручной правки страницы).
+// Прогрессивное улучшение: при ошибке/лимите/таймауте молча ничего не показываем.
+(function () {
+  var badge = document.getElementById('apk-ver');
+  if (!badge || !window.fetch || !window.Promise) return;
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 5000);
+  fetch('https://api.github.com/repos/supersmena/supersmena.github.io/releases/latest', {
+    headers: { 'Accept': 'application/vnd.github+json' },
+    cache: 'no-store',
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
+    clearTimeout(timer);
+    if (!rel || typeof rel.tag_name !== 'string') return;
+    var ver = rel.tag_name.replace(/^v/i, '').trim();
+    if (!/^[0-9][0-9A-Za-z.+-]*$/.test(ver)) return;
+    badge.textContent = 'версия ' + ver;
+    badge.hidden = false;
+    var link = document.getElementById('apk-whatsnew');
+    if (link) {
+      if (rel.html_url) link.href = rel.html_url;
+      link.textContent = 'Что нового в версии ' + ver;
+    }
+  }).catch(function () { clearTimeout(timer); });
+})();
+</script>
 </body>
 </html>
